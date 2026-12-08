@@ -1,0 +1,31 @@
+server:
+    port: 8585
+    servlet:
+        context-path: /turnia
+
+spring:
+  application:
+    name: turnia-back
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/turnia_dev}
+    username: ${DB_USERNAME:turnia}
+    password: ${DB_PASSWORD:turnia}
+    driver-class-name: org.postgresql.Driver
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    default-schema: public
+    schemas: public
+    baseline-on-migrate: false
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: public
+        jdbc:
+          time_zone: UTC
